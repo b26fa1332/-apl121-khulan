@@ -1,52 +1,14 @@
-GPA Student Management System
+Test Cases – GPA Student Management System
 
-1. Төслийн тухай
+№	Туршилт	Оролт	Хүлээгдэж буй үр дүн
+1	Оюутан нэмэх	ID: 1001, Name: Khulan, GPA: 4.0	Student added successfully
+2	Оюутнуудын мэдээлэл харах	Menu: 2	Бүртгэлтэй оюутнууд харагдана
+3	ID-аар хайх	ID: 1001	Student found
+4	Байхгүй ID хайх	ID: 9999	Student not found
+5	Буруу утга оруулах	GPA: 5.5	Invalid GPA
+6	Хадгалж гарах	Menu: 0	Data saved successfully
+7	Дахин ажиллуулах	Програмыг дахин нээх	Өмнө хадгалсан мэдээлэл ачаалагдана
 
-Энэхүү програм нь C хэл дээр бичигдсэн бөгөөд оюутны мэдээллийг бүртгэх, харах, хайх, голч дүнгээр эрэмбэлэх болон дундаж голч дүн тооцоолох зориулалттай.
+Test Result
 
-2. Ашигласан технологи
-
-* Programming Language: C
-* Compiler: GCC
-* Flowchart: Flowgorithm
-
-3. Програмын боломжууд
-
-1. Оюутан нэмэх
-2. Оюутнуудын мэдээллийг харах
-3. ID-аар хайх
-4. Нэрээр хайх
-5. GPA-аар эрэмбэлэх
-6. Дундаж GPA тооцоолох
-7. Мэдээллийг файлд хадгалах, файлаас унших
-
-4. Ажиллуулах заавар
-
-main.c файлыг GCC compiler ашиглан ажиллуулна.
-
-gcc main.c -o gpa
-./gpa
-
-5. Файлын бүтэц
-
-* main.c – Програмын эх код
-* data/students.txt – Оюутны мэдээлэл
-* design.fprg – Flowgorithm диаграммын файл
-* design.png – Flowchart зураг
-* tests.md – Туршилтын үр дүн
-* AI_LOG.md – AI ашигласан тэмдэглэл
-
-6. Жишээ гаралт
-
-===== GPA STUDENT SYSTEM =====
-1. Add student
-2. Display students
-3. Search by ID
-4. Search by name
-5. Sort by GPA
-6. Calculate average GPA
-0. Save and Exit
-
-7. Дүгнэлт
-
-Энэхүү төслөөр C хэлний бүтэц, массив, функц, заагч, рекурс, хайлт, эрэмбэлэлт болон файлтай ажиллах чадварыг ашигласан.
+Тест бүрийг OnlineGDB дээр ажиллуулж шалгана.

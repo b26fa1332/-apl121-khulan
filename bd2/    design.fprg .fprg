@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="    design.fprg "/>
+        <attribute name="authors" value="khulan"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-07 07:38:08 PM"/>
+        <attribute name="created" value="a2h1bGFuO0tIVUxBTi1HQU5CT0xEUzsyMDI2LTEyLTA3OzA3OjA1OjAzIFBNOzMwMDQ="/>
+        <attribute name="edited" value="a2h1bGFuO0tIVUxBTi1HQU5CT0xEUzsyMDI2LTEyLTA3OzA3OjM4OjA4IFBNOzU7MzEyNw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <assign variable="choice" expression="1"/>
+            <while expression="choice != 0">
+                <output expression="&quot;===== GPA STUDENT SYSTEM =====&quot;" newline="True"/>
+                <output expression="&quot;1. Add student&quot;" newline="True"/>
+                <output expression="&quot;2. Display students&quot;" newline="True"/>
+                <output expression="&quot;3. Search by ID&quot;" newline="True"/>
+                <output expression="&quot;4. Search by name&quot;" newline="True"/>
+                <output expression="&quot;5. Sort by GPA&quot;" newline="True"/>
+                <output expression="&quot;6. Calculate average GPA&quot;" newline="True"/>
+                <output expression="&quot;0. Save and Exit&quot;" newline="True"/>
+                <input variable="choice"/>
+            </while>
+        </body>
+    </function>
+</flowgorithm>

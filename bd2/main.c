@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
 
 #define MAX_STUDENTS 100
 #define FILE_NAME "students.txt"
@@ -11,6 +10,8 @@ struct Student {
     float gpa;
 };
 
+void clearInputBuffer(void);
+void displayMenu(void);
 void addStudent(struct Student students[], int *count);
 void displayStudents(struct Student students[], int count);
 void searchStudent(struct Student students[], int count);
@@ -21,42 +22,70 @@ void calculateAverageGPA(struct Student students[], int count);
 void saveStudents(struct Student students[], int count);
 void loadStudents(struct Student students[], int *count);
 
+void clearInputBuffer(void) {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
+}
+
+void displayMenu(void) {
+    printf("\n===== GPA STUDENT SYSTEM =====\n");
+    printf("1. Add student\n");
+    printf("2. Display students\n");
+    printf("3. Search by ID\n");
+    printf("4. Search by name\n");
+    printf("5. Sort by GPA\n");
+    printf("6. Calculate average GPA\n");
+    printf("0. Save and Exit\n");
+    printf("Choose: ");
+}
+
 void addStudent(struct Student students[], int *count) {
+    int id;
+    char name[50];
+    float gpa;
+
     if (*count >= MAX_STUDENTS) {
         printf("Student list is full!\n");
         return;
     }
 
-    int id;
     printf("Enter student ID: ");
+
     if (scanf("%d", &id) != 1) {
         printf("Invalid ID!\n");
-        while (getchar() != '\n');
+        clearInputBuffer();
         return;
     }
 
     for (int i = 0; i < *count; i++) {
         if (students[i].id == id) {
-            printf("This ID already exists!\n");
+            printf("ID already exists!\n");
             return;
         }
     }
 
-    students[*count].id = id;
-
     printf("Enter student name: ");
-    scanf(" %49[^\n]", students[*count].name);
 
-    printf("Enter GPA (0-4): ");
-    if (scanf("%f", &students[*count].gpa) != 1 ||
-        students[*count].gpa < 0 ||
-        students[*count].gpa > 4) {
-        printf("Invalid GPA!\n");
-        while (getchar() != '\n');
+    if (scanf(" %49[^\n]", name) != 1) {
+        printf("Invalid name!\n");
+        clearInputBuffer();
         return;
     }
 
+    printf("Enter GPA (0-4): ");
+
+    if (scanf("%f", &gpa) != 1 || gpa < 0 || gpa > 4) {
+        printf("Invalid GPA!\n");
+        clearInputBuffer();
+        return;
+    }
+
+    students[*count].id = id;
+    strcpy(students[*count].name, name);
+    students[*count].gpa = gpa;
+
     (*count)++;
+
     printf("Student added successfully!\n");
 }
 
@@ -77,9 +106,10 @@ void searchStudent(struct Student students[], int count) {
     int id;
 
     printf("Enter student ID: ");
+
     if (scanf("%d", &id) != 1) {
         printf("Invalid ID!\n");
-        while (getchar() != '\n');
+        clearInputBuffer();
         return;
     }
 
@@ -100,7 +130,12 @@ void searchByName(struct Student students[], int count) {
     char name[50];
 
     printf("Enter student name: ");
-    scanf(" %49[^\n]", name);
+
+    if (scanf(" %49[^\n]", name) != 1) {
+        printf("Invalid name!\n");
+        clearInputBuffer();
+        return;
+    }
 
     for (int i = 0; i < count; i++) {
         if (strcmp(students[i].name, name) == 0) {
@@ -116,12 +151,12 @@ void searchByName(struct Student students[], int count) {
 }
 
 void sortStudents(struct Student students[], int count) {
+    struct Student temp;
+
     if (count == 0) {
         printf("No students to sort!\n");
         return;
     }
-
-    struct Student temp;
 
     for (int i = 0; i < count - 1; i++) {
         for (int j = 0; j < count - i - 1; j++) {
@@ -172,22 +207,28 @@ void saveStudents(struct Student students[], int count) {
     }
 
     fclose(file);
+
     printf("Data saved successfully!\n");
 }
 
 void loadStudents(struct Student students[], int *count) {
     FILE *file = fopen(FILE_NAME, "r");
-    char line[150];
 
     if (file == NULL) {
         return;
     }
 
-    while (*count < MAX_STUDENTS && fgets(line, sizeof(line), file)) {
+    while (*count < MAX_STUDENTS) {
         struct Student temp;
 
-        if (sscanf(line, "%d|%49[^|]|%f",
-                   &temp.id, temp.name, &temp.gpa) == 3) {
+        if (fscanf(file, "%d|%49[^|]|%f",
+                   &temp.id,
+                   temp.name,
+                   &temp.gpa) != 3) {
+            break;
+        }
+
+        if (temp.gpa >= 0 && temp.gpa <= 4) {
             students[*count] = temp;
             (*count)++;
         }
@@ -196,7 +237,7 @@ void loadStudents(struct Student students[], int *count) {
     fclose(file);
 }
 
-int main() {
+int main(void) {
     struct Student students[MAX_STUDENTS];
     int studentCount = 0;
     int choice;
@@ -206,41 +247,21 @@ int main() {
     printf("Welcome to GPA Student Management System!\n");
 
     do {
-        printf("\n===== GPA STUDENT SYSTEM =====\n");
-        printf("1. Add student\n");
-        printf("2. Display students\n");
-        printf("3. Search by ID\n");
-        printf("4. Search by name\n");
-        printf("5. Sort by GPA\n");
-        printf("6. Calculate average GPA\n");
-        printf("0. Save and Exit\n");
-        printf("Choose: ");
+        displayMenu();
 
         if (scanf("%d", &choice) != 1) {
             printf("Invalid input!\n");
-            while (getchar() != '\n');
+            clearInputBuffer();
             continue;
         }
 
         switch (choice) {
-            case 1:
-                addStudent(students, &studentCount);
-                break;
-            case 2:
-                displayStudents(students, studentCount);
-                break;
-            case 3:
-                searchStudent(students, studentCount);
-                break;
-            case 4:
-                searchByName(students, studentCount);
-                break;
-            case 5:
-                sortStudents(students, studentCount);
-                break;
-            case 6:
-                calculateAverageGPA(students, studentCount);
-                break;
+            case 1: addStudent(students, &studentCount); break;
+            case 2: displayStudents(students, studentCount); break;
+            case 3: searchStudent(students, studentCount); break;
+            case 4: searchByName(students, studentCount); break;
+            case 5: sortStudents(students, studentCount); break;
+            case 6: calculateAverageGPA(students, studentCount); break;
             case 0:
                 saveStudents(students, studentCount);
                 printf("Goodbye!\n");

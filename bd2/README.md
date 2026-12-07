@@ -2,7 +2,7 @@ GPA Student Management System
 
 1. Төслийн тухай
 
-Энэхүү програм нь C хэл дээр бичигдсэн бөгөөд оюутны мэдээллийг бүртгэх, харах, хайх, голч дүнгээр эрэмбэлэх болон дундаж голч дүн тооцоолох зориулалттай.
+Энэхүү төсөл нь C хэл дээр бичигдсэн оюутны мэдээлэл удирдах систем юм. Оюутны ID, нэр, GPA мэдээллийг бүртгэх, харах, хайх, GPA-аар эрэмбэлэх болон дундаж GPA тооцоолох боломжтой.
 
 2. Ашигласан технологи
 
@@ -13,40 +13,45 @@ GPA Student Management System
 3. Програмын боломжууд
 
 1. Оюутан нэмэх
-2. Оюутнуудын мэдээллийг харах
+2. Оюутнуудын мэдээлэл харах
 3. ID-аар хайх
 4. Нэрээр хайх
 5. GPA-аар эрэмбэлэх
 6. Дундаж GPA тооцоолох
-7. Мэдээллийг файлд хадгалах, файлаас унших
+7. Мэдээллийг файлд хадгалах, дахин ачаалах
 
 4. Ажиллуулах заавар
 
-main.c файлыг GCC compiler ашиглан ажиллуулна.
+1. main.c файлыг GCC compiler дээр нээнэ.
+2. Програмыг compile хийнэ.
+3. Үүссэн програмыг ажиллуулна.
+
+Compile command:
 
 gcc main.c -o gpa
 ./gpa
 
 5. Файлын бүтэц
 
-* main.c – Програмын эх код
-* data/students.txt – Оюутны мэдээлэл
-* design.fprg – Flowgorithm диаграммын файл
+* main.c – Үндсэн C програм
+* design.fprg – Flowgorithm файл
 * design.png – Flowchart зураг
-* tests.md – Туршилтын үр дүн
+* tests.md – Туршилтын тохиолдлууд
+* data/students.txt – Оюутны мэдээллийн файл
 * AI_LOG.md – AI ашигласан тэмдэглэл
 
-6. Жишээ гаралт
+6. Шаардлага ба хэрэгжүүлсэн функцүүд
 
-===== GPA STUDENT SYSTEM =====
-1. Add student
-2. Display students
-3. Search by ID
-4. Search by name
-5. Sort by GPA
-6. Calculate average GPA
-0. Save and Exit
+Шаардлага	Хэрэгжүүлсэн хэсэг
+Struct	struct Student
+Функц	addStudent, displayStudents болон бусад
+Switch	Үндсэн цэс
+String function	strcmp, strcpy
+Search	searchStudent, searchByName
+Sorting	sortStudents
+Recursion	calculateTotalGPA
+File handling	saveStudents, loadStudents
 
-7. Дүгнэлт
+7. Төслийн зохиогч
 
-Энэхүү төслөөр C хэлний бүтэц, массив, функц, заагч, рекурс, хайлт, эрэмбэлэлт болон файлтай ажиллах чадварыг ашигласан.
+Khulan

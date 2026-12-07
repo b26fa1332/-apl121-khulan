@@ -50,4 +50,3 @@ gcc main.c -o gpa
 * Sorting: sortStudents()
 * Recursion: calculateTotalGPA()
 * File handling: saveStudents(), loadStudents()
-Khulan

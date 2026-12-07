@@ -42,16 +42,12 @@ gcc main.c -o gpa
 
 6. Шаардлага ба хэрэгжүүлсэн функцүүд
 
-Шаардлага	Хэрэгжүүлсэн хэсэг
-Struct	struct Student
-Функц	addStudent, displayStudents болон бусад
-Switch	Үндсэн цэс
-String function	strcmp, strcpy
-Search	searchStudent, searchByName
-Sorting	sortStudents
-Recursion	calculateTotalGPA
-File handling	saveStudents, loadStudents
-
-7. Төслийн зохиогч
-
+* Struct: struct Student
+* Functions: addStudent(), displayStudents() болон бусад функцүүд
+* Switch: Үндсэн цэс
+* String functions: strcmp(), strcpy()
+* Search: searchStudent(), searchByName()
+* Sorting: sortStudents()
+* Recursion: calculateTotalGPA()
+* File handling: saveStudents(), loadStudents()
 Khulan

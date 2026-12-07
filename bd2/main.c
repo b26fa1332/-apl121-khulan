@@ -2,7 +2,7 @@
 #include <string.h>
 
 #define MAX_STUDENTS 100
-#define FILE_NAME "students.txt"
+#define FILE_NAME "data/students.txt"
 
 struct Student {
     int id;

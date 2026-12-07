@@ -1,14 +1,40 @@
 Test Cases – GPA Student Management System
 
-№	Туршилт	Оролт	Хүлээгдэж буй үр дүн
-1	Оюутан нэмэх	ID: 1001, Name: Khulan, GPA: 4.0	Student added successfully
-2	Мэдээлэл харах	Menu: 2	Оюутнуудын мэдээлэл харагдана
-3	ID-аар хайх	ID: 1001	Student found
-4	Байхгүй ID хайх	ID: 9999	Student not found
-5	Буруу GPA оруулах	GPA: 5.5	Invalid GPA
-6	Хадгалж гарах	Menu: 0	Data saved successfully
-7	Дахин ажиллуулах	Програмыг дахин нээх	Хадгалсан мэдээлэл ачаалагдана
+Test 1: Оюутан нэмэх
+
+Input: ID = 1001, Name = Khulan, GPA = 4.0
+Expected: Student added successfully.
+
+Test 2: Оюутны мэдээлэл харах
+
+Input: Menu = 2
+Expected: Бүртгэлтэй оюутнуудын мэдээлэл харагдана.
+
+Test 3: ID-аар хайх
+
+Input: ID = 1001
+Expected: Student found.
+
+Test 4: Байхгүй ID хайх
+
+Input: ID = 9999
+Expected: Student not found.
+
+Test 5: Буруу GPA оруулах
+
+Input: GPA = 5.5
+Expected: Invalid GPA.
+
+Test 6: Хадгалж гарах
+
+Input: Menu = 0
+Expected: Data saved successfully.
+
+Test 7: Дахин ажиллуулах
+
+Input: Програмыг дахин нээх
+Expected: Өмнө хадгалсан мэдээлэл ачаалагдана.
 
 Test Result
 
-Тест бүрийг OnlineGDB дээр ажиллуулж шалгана.
+Тест бүрийг OnlineGDB дээр ажиллуулж бодитоор шалгана.

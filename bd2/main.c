@@ -112,6 +112,11 @@ void addStudent(struct Student students[], int *count) {
         return;
     }
 
+    if (strlen(newStudent.name) < 2) {
+        printf("Name must contain at least 2 characters!\n");
+        return;
+    }
+
     printf("Enter number of courses (1-%d): ", MAX_COURSES);
     if (scanf("%d", &newStudent.courseCount) != 1 ||
         newStudent.courseCount < 1 ||

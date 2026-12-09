@@ -1,40 +1,83 @@
-Test Cases – GPA Student Management System
 
-Test 1: Оюутан нэмэх
+# Test Cases – GPA Student Management System
 
-Input: ID = 1001, Name = Khulan, GPA = 4.0
-Expected: Student added successfully.
+## Test 1: Оюутан нэмэх
 
-Test 2: Оюутны мэдээлэл харах
+Input:
+- ID = 1001
+- Name = Khulan
+- Course count = 5
+- Course scores = 96, 97, 91, 96, 97
+- Credits = 3, 3, 3, 3, 3
+
+Expected: Student added successfully. GPA is calculated as 4.00.
+
+Result: PASS
+
+## Test 2: Дүнгийн хуудас харах
 
 Input: Menu = 2
-Expected: Бүртгэлтэй оюутнуудын мэдээлэл харагдана.
 
-Test 3: ID-аар хайх
+Expected: Student ID, name, course names, scores, credits and overall GPA are displayed.
+
+Result: PASS
+
+## Test 3: ID-аар хайх
 
 Input: ID = 1001
-Expected: Student found.
 
-Test 4: Байхгүй ID хайх
+Expected: Student found and grade sheet is displayed.
+
+Result: PASS
+
+## Test 4: Байхгүй ID хайх
 
 Input: ID = 9999
+
 Expected: Student not found.
 
-Test 5: Буруу GPA оруулах
+Result: PASS
 
-Input: GPA = 5.5
-Expected: Invalid GPA.
+## Test 5: Буруу хичээлийн оноо оруулах
 
-Test 6: Хадгалж гарах
+Input: Course score = 105
+
+Expected: Invalid score!
+
+Result: PASS
+
+## Test 6: GPA-аар эрэмбэлэх
+
+Input: Menu = 5
+
+Expected: Students are sorted by GPA in descending order.
+
+Result: PASS
+
+## Test 7: Дундаж GPA бодох
+
+Input: Menu = 6
+
+Expected: Average GPA is displayed.
+
+Result: PASS
+
+## Test 8: Хадгалж гарах
 
 Input: Menu = 0
+
 Expected: Data saved successfully.
 
-Test 7: Дахин ажиллуулах
+Result: PASS
 
-Input: Програмыг дахин нээх
-Expected: Өмнө хадгалсан мэдээлэл ачаалагдана.
+## Test 9: Дахин ажиллуулж мэдээлэл ачаалах
 
-Test Result
+Input: Restart program, then Menu = 2
 
-Тест бүрийг OnlineGDB дээр ажиллуулж бодитоор шалгана.
+Expected: Previously saved student information is loaded.
+
+Result: PASS
+
+## Test Summary
+
+All 9 test cases were executed and passed successfully.

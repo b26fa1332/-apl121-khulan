@@ -4,7 +4,7 @@
 
 #define MAX_STUDENTS 100
 #define MAX_COURSES 5
-#define FILE_NAME "data/students.txt"
+#define FILE_NAME "students.txt"
 
 struct Course {
     char courseName[50];
